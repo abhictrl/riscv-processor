@@ -39,12 +39,12 @@ The bench preloads `x13` and the data words, then checks:
 
 | Path | What it is |
 | :--- | :--- |
-| `02_Processor_Design/processor.sv` | Structural top level |
-| `02_Processor_Design/pc.sv` | Program counter. Active-high synchronous reset to `0` |
-| `02_Processor_Design/instruction_memory.sv` | Instruction ROM |
-| `02_Processor_Design/register_file.sv` | Register file |
-| `02_Processor_Design/immediate.sv` | I, S, and B immediates |
-| `02_Processor_Design/control.sv` | Decode for the subset above |
-| `02_Processor_Design/alu.sv` | Add, subtract, and the branch compares |
-| `02_Processor_Design/data_memory.sv` | Little-endian `ld` / `sd` |
+| `Processor_Design/processor.sv` | Structural top level |
+| `Processor_Design/pc.sv` | Program counter. Active-high synchronous reset to `0` |
+| `Processor_Design/instruction_memory.sv` | Instruction ROM |
+| `Processor_Design/register_file.sv` | Register file |
+| `Processor_Design/immediate.sv` | I, S, and B immediates |
+| `Processor_Design/control.sv` | Decode for the subset above |
+| `Processor_Design/alu.sv` | Add, subtract, and the branch compares |
+| `Processor_Design/data_memory.sv` | Little-endian `ld` / `sd` |
 | `tb/processor_tb.sv` | Self-checking bench |
