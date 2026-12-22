@@ -1,5 +1,5 @@
 // Control Unit
-// Decodes the division-program subset: ld, sd, add, addi, sub, beq, blt.
+// Decodes the RV64 subset: ld, sd, add, addi, sub, and, or, xor, slt, beq, blt.
 // Any other encoding writes nothing and does not branch.
 // Author: Abhishek Rana
 
@@ -12,7 +12,7 @@ module control (
     output logic        mem_write,
     output logic        alu_src,
     output logic        mem_to_reg,
-    output logic        alu_sub,
+    output logic [3:0]  alu_op,
     output logic        branch_eq,
     output logic        branch_lt,
     output logic [1:0]  imm_sel
@@ -28,7 +28,7 @@ module control (
         mem_write  = 1'b0;
         alu_src    = 1'b0;
         mem_to_reg = 1'b0;
-        alu_sub    = 1'b0;
+        alu_op     = 4'b0000;  // ADD for addi and load/store addresses
         branch_eq  = 1'b0;
         branch_lt  = 1'b0;
         imm_sel    = IMM_I;
@@ -53,13 +53,17 @@ module control (
                 end
             end
             7'b0110011: begin
-                // add / sub
-                if (funct3 == 3'b000 && funct7 == 7'b0000000) begin
-                    reg_write = 1'b1;
-                end else if (funct3 == 3'b000 && funct7 == 7'b0100000) begin
-                    reg_write = 1'b1;
-                    alu_sub   = 1'b1;
-                end
+                // Use both fields so unsupported encodings cannot write rd.
+                reg_write = 1'b1;
+                case ({funct7, funct3})
+                    10'b0000000_000: alu_op = 4'b0000;  // ADD
+                    10'b0100000_000: alu_op = 4'b0010;  // SUB
+                    10'b0000000_111: alu_op = 4'b0100;  // AND
+                    10'b0000000_110: alu_op = 4'b0101;  // OR
+                    10'b0000000_100: alu_op = 4'b0110;  // XOR
+                    10'b0000000_010: alu_op = 4'b1010;  // SLT
+                    default: reg_write = 1'b0;
+                endcase
             end
             7'b0010011: begin
                 // addi

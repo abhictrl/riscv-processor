@@ -1,6 +1,6 @@
 // Single-Cycle Processor
 // RV64 subset that runs the division program:
-// ld, sd, add, addi, sub, beq, blt.
+// ld, sd, add, addi, sub, and, or, xor, slt, beq, blt.
 // Author: Abhishek Rana
 
 module processor (
@@ -26,7 +26,7 @@ module processor (
     logic        mem_write;
     logic        alu_src;
     logic        mem_to_reg;
-    logic        alu_sub;
+    logic [3:0]  alu_op;
     logic        branch_eq;
     logic        branch_lt;
     logic        eq;
@@ -63,7 +63,7 @@ module processor (
         .mem_write   (mem_write),
         .alu_src     (alu_src),
         .mem_to_reg  (mem_to_reg),
-        .alu_sub     (alu_sub),
+        .alu_op      (alu_op),
         .branch_eq   (branch_eq),
         .branch_lt   (branch_lt),
         .imm_sel     (imm_sel)
@@ -89,7 +89,7 @@ module processor (
     alu alu_inst (
         .a      (rs1_data),
         .b      (alu_b),
-        .sub    (alu_sub),
+        .alu_op (alu_op),
         .result (alu_result),
         .eq     (eq),
         .lt     (lt)

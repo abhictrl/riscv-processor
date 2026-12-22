@@ -13,7 +13,7 @@ module instruction_memory (
     initial begin
         for (int i = 0; i < 256; i++)
             mem[i] = 32'h0;
-        $readmemh("02_Processor_Design/program.hex", mem);
+        $readmemh("Processor_Design/program.hex", mem);
     end
 
     // Word-aligned fetches inside the first 1 KiB. Anything else reads as 0,
